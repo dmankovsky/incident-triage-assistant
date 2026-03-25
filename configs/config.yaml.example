@@ -1,0 +1,154 @@
+# Incident Triage Assistant Configuration
+# Copy this file to config.yaml and customize for your environment
+
+# HTTP Server Configuration
+server:
+  host: "0.0.0.0"
+  port: 8080
+  read_timeout: 30s
+  write_timeout: 30s
+  idle_timeout: 120s
+  enable_tls: false
+  # tls_cert_file: "/path/to/cert.pem"
+  # tls_key_file: "/path/to/key.pem"
+  enable_auth: false
+  # auth_token: "${INCIDENT_TRIAGE_AUTH_TOKEN}"
+
+# LLM Provider Configuration
+llm:
+  # Primary provider to use
+  default_provider: "openai"
+
+  # Fallback chain if primary fails
+  fallback_chain:
+    - "openai"
+    - "anthropic"
+    # - "ollama"
+
+  # Global retry settings
+  retry_attempts: 3
+  retry_delay: 2s
+  timeout: 60s
+  max_tokens: 2048
+  temperature: 0.3
+
+  # Provider configurations
+  providers:
+    - name: "openai"
+      type: "openai"
+      api_key: "${OPENAI_API_KEY}"
+      api_base: "https://api.openai.com/v1"
+      model: "gpt-4-turbo-preview"
+      embedding_model: "text-embedding-ada-002"
+      max_tokens: 2048
+      temperature: 0.3
+      timeout: 60s
+      rate_limit_rps: 10
+      enabled: true
+
+    - name: "anthropic"
+      type: "anthropic"
+      api_key: "${ANTHROPIC_API_KEY}"
+      api_base: "https://api.anthropic.com"
+      model: "claude-3-opus-20240229"
+      max_tokens: 2048
+      temperature: 0.3
+      timeout: 60s
+      rate_limit_rps: 5
+      enabled: false
+
+    - name: "ollama"
+      type: "ollama"
+      api_base: "http://localhost:11434"
+      model: "mistral:latest"
+      embedding_model: "nomic-embed-text"
+      max_tokens: 2048
+      temperature: 0.3
+      timeout: 120s
+      enabled: false
+
+    - name: "llamacpp"
+      type: "llamacpp"
+      api_base: "http://localhost:8080"
+      model: "mistral-7b-instruct"
+      max_tokens: 2048
+      temperature: 0.3
+      timeout: 120s
+      enabled: false
+
+# Observability Platform Integration
+observability:
+  # Prometheus Configuration
+  prometheus:
+    url: "http://localhost:9090"
+    timeout: 30s
+    enabled: true
+
+  # Loki Configuration
+  loki:
+    url: "http://localhost:3100"
+    timeout: 30s
+    max_entries: 1000
+    lookback_time: 1h
+    enabled: true
+
+  # AlertManager Configuration
+  alertmanager:
+    url: "http://localhost:9093"
+    timeout: 10s
+    enabled: false
+
+# Similarity Search Configuration
+similarity:
+  enabled: true
+  minimum_similarity: 0.7  # 0.0 to 1.0
+  max_results: 5
+  index_type: "hnsw"  # hnsw or flat
+  embedding_dim: 1536  # Must match embedding model dimension
+
+  # HNSW index parameters (if index_type=hnsw)
+  hnsw_max_connections: 16
+  hnsw_ef_construction: 200
+  hnsw_ef_search: 50
+
+# Storage Configuration
+storage:
+  type: "sqlite"  # sqlite or postgres
+
+  # SQLite configuration
+  sqlite_path: "./data/incidents.db"
+
+  # PostgreSQL configuration (if type=postgres)
+  # postgres_host: "localhost"
+  # postgres_port: 5432
+  # postgres_user: "incident_triage"
+  # postgres_password: "${POSTGRES_PASSWORD}"
+  # postgres_db: "incident_triage"
+  # postgres_ssl_mode: "prefer"
+
+  pool_size: 10
+
+# Triage Engine Configuration
+triage:
+  # Feature toggles
+  enable_similarity_search: true
+  enable_metric_enrichment: true
+  enable_log_enrichment: true
+  enable_auto_tagging: true
+  enable_runbook_suggestions: false
+
+  # Processing limits
+  max_processing_time: 120s
+  similar_incident_limit: 5
+
+  # Data collection parameters
+  metric_lookback: 1h
+  log_lookback: 1h
+  max_log_entries: 500
+
+# Logging Configuration
+logging:
+  level: "info"  # debug, info, warn, error
+  format: "json"  # json or text
+  output: "stdout"  # stdout, stderr, or file
+  # file: "/var/log/incident-triage/app.log"

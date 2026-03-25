@@ -1,0 +1,93 @@
+# Alerting Rules for Incident Triage Assistant
+
+groups:
+  - name: incident_triage_alerts
+    interval: 30s
+    rules:
+      # High error rate
+      - alert: IncidentTriageHighErrorRate
+        expr: rate(triage_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: triage
+        annotations:
+          summary: "High triage error rate detected"
+          description: "Triage error rate is {{ $value | humanizePercentage }} (threshold: 10%)"
+
+      # Slow triage operations
+      - alert: IncidentTriageSlowOperations
+        expr: histogram_quantile(0.95, rate(triage_duration_seconds_bucket[5m])) > 60
+        for: 10m
+        labels:
+          severity: warning
+          component: triage
+        annotations:
+          summary: "Triage operations are slow"
+          description: "P95 triage duration is {{ $value }}s (threshold: 60s)"
+
+      # Server down
+      - alert: IncidentTriageServerDown
+        expr: up{job="incident-triage"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: server
+        annotations:
+          summary: "Incident Triage server is down"
+          description: "The Incident Triage server has been down for more than 1 minute"
+
+      # High request rate
+      - alert: IncidentTriageHighRequestRate
+        expr: rate(http_requests_total{job="incident-triage"}[5m]) > 100
+        for: 5m
+        labels:
+          severity: info
+          component: server
+        annotations:
+          summary: "High request rate detected"
+          description: "Request rate is {{ $value }} req/s (threshold: 100 req/s)"
+
+      # Memory usage high
+      - alert: IncidentTriageHighMemory
+        expr: process_resident_memory_bytes{job="incident-triage"} > 1073741824
+        for: 5m
+        labels:
+          severity: warning
+          component: server
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value | humanize }}B (threshold: 1GB)"
+
+      # LLM API errors
+      - alert: IncidentTriageLLMErrors
+        expr: rate(llm_errors_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: llm
+        annotations:
+          summary: "High LLM API error rate"
+          description: "LLM error rate is {{ $value | humanizePercentage }} (threshold: 5%)"
+
+      # Storage errors
+      - alert: IncidentTriageStorageErrors
+        expr: rate(storage_errors_total[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+          component: storage
+        annotations:
+          summary: "Storage errors detected"
+          description: "Storage error rate is {{ $value | humanizePercentage }} (threshold: 1%)"
+
+      # Database connection pool exhausted
+      - alert: IncidentTriageDatabasePoolExhausted
+        expr: storage_connections_in_use / storage_connections_max > 0.9
+        for: 5m
+        labels:
+          severity: warning
+          component: storage
+        annotations:
+          summary: "Database connection pool nearly exhausted"
+          description: "{{ $value | humanizePercentage }} of database connections in use (threshold: 90%)"

@@ -1,0 +1,29 @@
+You are comparing incidents to determine relevance and similarity.
+
+## Current Incident
+Alert: {{.CurrentAlert.AlertName}}
+Severity: {{.CurrentAlert.Severity}}
+Service: {{.CurrentAlert.Service}}
+Description: {{.CurrentAlert.Description}}
+
+## Similar Incident (Similarity Score: {{.SimilarityScore}})
+Alert: {{.SimilarIncident.Title}}
+Description: {{.SimilarIncident.Description}}
+{{if .SimilarIncident.RootCause}}Root Cause: {{.SimilarIncident.RootCause}}{{end}}
+{{if .SimilarIncident.Resolution}}Resolution: {{.SimilarIncident.Resolution}}{{end}}
+
+## Your Task
+Explain why this past incident is relevant to the current one. What can we learn from it?
+
+Provide:
+1. **Relevance Explanation**: Why is this similar incident relevant? (1-2 sentences)
+2. **Key Similarities**: What specific aspects are similar?
+3. **Applicable Lessons**: What solutions or approaches from the past incident might apply here?
+
+Format your response as JSON:
+{
+  "relevance_explanation": "string",
+  "similarities": ["string"],
+  "applicable_lessons": ["string"],
+  "confidence": 0.0-1.0
+}

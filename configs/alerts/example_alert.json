@@ -1,0 +1,19 @@
+{
+  "status": "firing",
+  "labels": {
+    "alertname": "HighErrorRate",
+    "severity": "critical",
+    "service": "api",
+    "job": "api",
+    "namespace": "production",
+    "cluster": "us-west-1",
+    "instance": "api-1:8080"
+  },
+  "annotations": {
+    "summary": "API error rate above 5%",
+    "description": "The API service is experiencing a high error rate of 7.3% over the last 5 minutes. Normal error rate is below 1%.",
+    "runbook_url": "https://runbooks.example.com/api-high-error-rate"
+  },
+  "startsAt": "2024-01-15T10:00:00Z",
+  "generatorURL": "https://prometheus.example.com/graph?g0.expr=..."
+}

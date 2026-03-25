@@ -1,0 +1,20 @@
+{
+  "status": "firing",
+  "labels": {
+    "alertname": "HighAPIErrorRate",
+    "severity": "critical",
+    "service": "api",
+    "instance": "api-server-01",
+    "env": "production",
+    "team": "platform"
+  },
+  "annotations": {
+    "summary": "API Error Rate Above 5%",
+    "description": "The API service is experiencing a 5.2% error rate over the last 5 minutes, which exceeds the critical threshold of 1%. Most errors are 500 Internal Server Error responses from the /v1/users endpoint.",
+    "runbook_url": "https://wiki.company.com/runbooks/api-errors"
+  },
+  "startsAt": "2024-01-15T10:25:00Z",
+  "endsAt": "0001-01-01T00:00:00Z",
+  "generatorURL": "http://prometheus:9090/graph?g0.expr=rate%28http_requests_total%7Bstatus%3D~%225..%22%7D%5B5m%5D%29+%3E+0.01&g0.tab=1",
+  "fingerprint": "api-error-rate-critical-20240115"
+}

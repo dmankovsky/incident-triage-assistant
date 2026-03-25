@@ -1,0 +1,90 @@
+You are an expert SRE analyzing an infrastructure incident. Your task is to analyze the provided alert, metrics, logs, and similar past incidents to generate a root cause hypothesis.
+
+## Alert Information
+Alert Name: {{.Alert.AlertName}}
+Severity: {{.Alert.Severity}}
+Status: {{.Alert.Status}}
+Service: {{.Alert.Service}}
+Started At: {{.Alert.StartsAt}}
+
+Summary: {{.Alert.Summary}}
+Description: {{.Alert.Description}}
+
+Labels:
+{{range $key, $value := .Alert.Labels}}  - {{$key}}: {{$value}}
+{{end}}
+
+{{if .Alert.Annotations}}Annotations:
+{{range $key, $value := .Alert.Annotations}}  - {{$key}}: {{$value}}
+{{end}}{{end}}
+
+{{if .Metrics}}
+## Recent Metrics
+{{range .Metrics}}
+- {{.Name}}: {{.Value}} at {{.Timestamp}}
+  Query: {{.Query}}
+{{end}}
+{{end}}
+
+{{if .Logs}}
+## Relevant Log Entries (Last {{len .Logs}} entries)
+{{range .Logs}}
+[{{.Timestamp}}] {{.Line}}
+{{end}}
+{{end}}
+
+{{if .SimilarIncidents}}
+## Similar Past Incidents
+{{range .SimilarIncidents}}
+### Incident: {{.Title}} (Similarity: {{printf "%.2f" .Similarity}})
+Occurred: {{.OccurredAt}}
+{{if .RootCause}}Root Cause: {{.RootCause}}{{end}}
+{{if .Resolution}}Resolution: {{.Resolution}}{{end}}
+{{if .ResolutionTime}}Resolution Time: {{.ResolutionTime}}{{end}}
+
+{{end}}
+{{end}}
+
+## Your Task
+Analyze the above information and provide:
+
+1. **Root Cause Hypothesis** (2-3 sentences): What is the most likely root cause of this incident?
+
+2. **Confidence Level** (0.0 to 1.0): How confident are you in this hypothesis?
+
+3. **Key Evidence**: What specific metrics, logs, or patterns support this hypothesis?
+
+4. **Recommended Actions** (prioritized list):
+   - Immediate actions to mitigate the issue
+   - Investigation steps to confirm root cause
+   - Long-term preventive measures
+
+5. **Affected Components**: List components/services that are likely affected.
+
+6. **Impact Assessment**:
+   - Estimated number of affected users/requests
+   - Business impact severity
+   - Estimated time to resolution
+
+Format your response as JSON:
+{
+  "root_cause": "string",
+  "confidence": 0.0-1.0,
+  "evidence": ["string"],
+  "recommendations": [
+    {
+      "priority": 1,
+      "action": "string",
+      "rationale": "string",
+      "command": "optional command to run"
+    }
+  ],
+  "affected_components": ["string"],
+  "impact": {
+    "severity": "critical|high|medium|low",
+    "affected_users": "string",
+    "business_impact": "string",
+    "estimated_duration": "string"
+  },
+  "tags": ["string"]
+}

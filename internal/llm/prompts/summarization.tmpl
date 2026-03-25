@@ -1,0 +1,52 @@
+You are an expert SRE analyzing log data for an incident. Your task is to summarize the provided log entries to identify patterns, errors, and relevant information.
+
+## Context
+Alert Name: {{.AlertName}}
+Service: {{.Service}}
+Time Range: {{.StartTime}} to {{.EndTime}}
+Total Log Entries: {{.LogCount}}
+
+## Log Entries
+{{range .Logs}}
+[{{.Timestamp}}] {{.Line}}
+{{end}}
+
+## Your Task
+Analyze these logs and provide:
+
+1. **Key Patterns**: Identify recurring patterns, errors, or anomalies
+2. **Error Summary**: Summarize the main errors and their frequency
+3. **Timeline**: Key events in chronological order
+4. **Relevant Details**: Extract important context (error codes, stack traces, user IDs, etc.)
+
+Format your response as JSON:
+{
+  "summary": "2-3 sentence overview of what's happening in the logs",
+  "patterns": [
+    {
+      "pattern": "description of pattern",
+      "frequency": "how often it appears",
+      "relevance": "why it matters"
+    }
+  ],
+  "errors": [
+    {
+      "error": "error message or type",
+      "count": number,
+      "first_seen": "timestamp",
+      "last_seen": "timestamp",
+      "severity": "critical|high|medium|low"
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "timestamp",
+      "event": "what happened"
+    }
+  ],
+  "relevant_details": {
+    "error_codes": ["string"],
+    "affected_resources": ["string"],
+    "correlation_ids": ["string"]
+  }
+}

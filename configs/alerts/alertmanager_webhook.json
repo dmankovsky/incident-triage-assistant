@@ -1,0 +1,64 @@
+{
+  "version": "4",
+  "groupKey": "{}/{severity=\"critical\"}:{alertname=\"HighErrorRate\"}",
+  "truncatedAlerts": 0,
+  "status": "firing",
+  "receiver": "incident-triage",
+  "groupLabels": {
+    "alertname": "HighErrorRate",
+    "severity": "critical"
+  },
+  "commonLabels": {
+    "alertname": "HighErrorRate",
+    "severity": "critical",
+    "service": "api",
+    "namespace": "production"
+  },
+  "commonAnnotations": {
+    "summary": "API error rate above 5%",
+    "description": "Multiple API instances are experiencing high error rates"
+  },
+  "externalURL": "https://alertmanager.example.com",
+  "alerts": [
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighErrorRate",
+        "severity": "critical",
+        "service": "api",
+        "job": "api",
+        "namespace": "production",
+        "cluster": "us-west-1",
+        "instance": "api-1:8080"
+      },
+      "annotations": {
+        "summary": "API error rate above 5% on api-1",
+        "description": "Error rate: 7.3% (threshold: 5%)"
+      },
+      "startsAt": "2024-01-15T10:00:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://prometheus.example.com/graph?g0.expr=...",
+      "fingerprint": "a1b2c3d4e5f6"
+    },
+    {
+      "status": "firing",
+      "labels": {
+        "alertname": "HighErrorRate",
+        "severity": "critical",
+        "service": "api",
+        "job": "api",
+        "namespace": "production",
+        "cluster": "us-west-1",
+        "instance": "api-2:8080"
+      },
+      "annotations": {
+        "summary": "API error rate above 5% on api-2",
+        "description": "Error rate: 6.1% (threshold: 5%)"
+      },
+      "startsAt": "2024-01-15T10:01:00Z",
+      "endsAt": "0001-01-01T00:00:00Z",
+      "generatorURL": "https://prometheus.example.com/graph?g0.expr=...",
+      "fingerprint": "b2c3d4e5f6a1"
+    }
+  ]
+}

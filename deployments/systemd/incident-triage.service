@@ -1,0 +1,67 @@
+[Unit]
+Description=Incident Triage Assistant
+Documentation=https://github.com/yourusername/incident-triage-assistant
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=incident-triage
+Group=incident-triage
+
+# Working directory
+WorkingDirectory=/var/lib/incident-triage
+
+# Environment
+Environment="CONFIG_FILE=/etc/incident-triage/config.yaml"
+EnvironmentFile=-/etc/incident-triage/environment
+
+# Start command
+ExecStart=/usr/local/bin/incident-triage-server --config ${CONFIG_FILE}
+
+# Reload
+ExecReload=/bin/kill -HUP $MAINPID
+
+# Restart policy
+Restart=on-failure
+RestartSec=5s
+KillMode=mixed
+KillSignal=SIGTERM
+TimeoutStopSec=30s
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/incident-triage /var/log/incident-triage
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RemoveIPC=true
+LockPersonality=true
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources
+SystemCallErrorNumber=EPERM
+
+# Resource limits
+LimitNOFILE=65535
+LimitNPROC=512
+TasksMax=4096
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=incident-triage
+
+[Install]
+WantedBy=multi-user.target

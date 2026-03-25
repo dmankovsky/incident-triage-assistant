@@ -1,0 +1,20 @@
+{
+  "status": "firing",
+  "labels": {
+    "alertname": "DatabaseConnectionTimeout",
+    "severity": "high",
+    "service": "database",
+    "instance": "postgres-primary",
+    "env": "production",
+    "team": "data"
+  },
+  "annotations": {
+    "summary": "Database Connection Timeout",
+    "description": "Database queries are timing out. Connection pool exhaustion detected with 100% pool utilization. Current pool size: 10 connections.",
+    "runbook_url": "https://wiki.company.com/runbooks/database-timeouts"
+  },
+  "startsAt": "2024-01-15T10:30:00Z",
+  "endsAt": "0001-01-01T00:00:00Z",
+  "generatorURL": "http://prometheus:9090",
+  "fingerprint": "db-timeout-high-20240115"
+}
